@@ -1,0 +1,297 @@
+/* File: style.css */
+* { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #000; color: #fff;
+  font-family: 'Share Tech Mono', monospace;
+  touch-action: none;
+  overscroll-behavior: none;
+  position: fixed;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+#bg-video {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle at center, #2a0000 0%, #000 100%);
+  pointer-events: none;
+}
+
+#bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.75) 100%);
+  pointer-events: none;
+}
+
+#scanline {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0.12) 0px,
+    rgba(0,0,0,0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.35;
+}
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: inset 0 0 180px 60px rgba(0,0,0,0.9), inset 0 0 40px 10px rgba(255,0,0,0.15);
+}
+
+#lock-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: transparent;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 24px; text-align: center;
+  touch-action: none;
+  overflow-y: auto;
+}
+
+#lock-screen::-webkit-scrollbar { display: none; }
+
+.avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #ff2222;
+  box-shadow: 0 0 30px rgba(255,0,0,0.7), 0 0 60px rgba(255,0,0,0.35), inset 0 0 20px rgba(255,0,0,0.4);
+  margin-bottom: 22px;
+  animation: avatarPulse 2.5s infinite;
+  position: relative;
+  background: #1a0000;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.1) saturate(1.2);
+}
+
+.avatar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), transparent 60%);
+  pointer-events: none;
+}
+
+@keyframes avatarPulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(255,0,0,0.7), 0 0 60px rgba(255,0,0,0.35), inset 0 0 20px rgba(255,0,0,0.4); }
+  50% { box-shadow: 0 0 45px rgba(255,0,0,0.95), 0 0 90px rgba(255,0,0,0.55), inset 0 0 30px rgba(255,0,0,0.6); }
+}
+
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: #ff2222;
+  letter-spacing: 3px;
+  text-shadow: 0 0 14px #ff0000, 0 0 30px #ff0000, 0 0 60px #ff0000;
+  margin-bottom: 8px;
+  padding: 0 12px;
+  animation: titleGlitch 3s infinite;
+}
+
+@keyframes titleGlitch {
+  0%, 90%, 100% { transform: translate(0, 0); }
+  92% { transform: translate(-2px, 1px); }
+  94% { transform: translate(2px, -1px); }
+  96% { transform: translate(-1px, 2px); }
+  98% { transform: translate(1px, -2px); }
+}
+
+.subtitle {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  color: #ff4444;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+  text-shadow: 0 0 8px #ff0000;
+  font-weight: 700;
+}
+
+.ransom-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: #ffcccc;
+  letter-spacing: 1.2px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  padding: 0 16px;
+  text-shadow: 0 0 6px rgba(255,0,0,0.6);
+  max-width: 420px;
+}
+
+.ransom-text strong {
+  color: #ff2222;
+  font-weight: 700;
+  text-shadow: 0 0 12px #ff0000;
+}
+
+.ransom-amount {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #ff2222;
+  letter-spacing: 2px;
+  margin: 14px 0;
+  text-shadow: 0 0 14px #ff0000, 0 0 30px #ff0000;
+  animation: amountPulse 1.5s infinite;
+}
+
+@keyframes amountPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.phone-number {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: #00ff88;
+  letter-spacing: 2px;
+  margin: 8px 0 18px;
+  text-shadow: 0 0 14px #00ff88, 0 0 30px #00ff88;
+  animation: phonePulse 2s infinite;
+}
+
+@keyframes phonePulse {
+  0%, 100% { text-shadow: 0 0 14px #00ff88, 0 0 30px #00ff88; }
+  50% { text-shadow: 0 0 22px #00ff88, 0 0 50px #00ff88, 0 0 80px #00ff88; }
+}
+
+.timer-text {
+  font-size: 11px;
+  color: #ff4444;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+  text-shadow: 0 0 8px #ff0000;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.timer-text span {
+  color: #ff2222;
+  font-weight: 700;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.password-box {
+  width: 100%;
+  max-width: 340px;
+  margin-bottom: 14px;
+}
+
+.password-input {
+  width: 100%;
+  padding: 16px 20px;
+  background: rgba(20, 0, 0, 0.7);
+  border: 2px solid #ff2222;
+  border-radius: 12px;
+  color: #ffcccc;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  letter-spacing: 3px;
+  text-align: center;
+  outline: none;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 0 20px rgba(255,0,0,0.4), inset 0 0 15px rgba(255,0,0,0.15);
+  transition: 0.2s;
+}
+
+.password-input::placeholder {
+  color: rgba(255,100,100,0.4);
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.password-input:focus {
+  border-color: #ff4444;
+  box-shadow: 0 0 30px rgba(255,0,0,0.7), inset 0 0 20px rgba(255,0,0,0.25);
+}
+
+.unlock-btn {
+  width: 100%;
+  max-width: 340px;
+  padding: 16px;
+  background: linear-gradient(135deg, #1a0000, #3a0000, #1a0000);
+  border: 2px solid #ff2222;
+  border-radius: 12px;
+  color: #ff2222;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  cursor: pointer;
+  text-shadow: 0 0 10px #ff0000;
+  box-shadow: 0 0 20px rgba(255,0,0,0.4);
+  transition: 0.2s;
+  touch-action: manipulation;
+}
+
+.unlock-btn:active {
+  background: #ff2222;
+  color: #000;
+  transform: scale(0.97);
+  box-shadow: 0 0 40px #ff0000;
+}
+
+.msg {
+  min-height: 20px;
+  font-size: 12px;
+  color: #ff4444;
+  margin-bottom: 14px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 8px #ff0000;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.msg.success { color: #00ff00; text-shadow: 0 0 10px #00ff00; }
+
+.attempts {
+  font-size: 10px;
+  color: #ff4444;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px #ff0000;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+#strobe-overlay {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9998;
+  will-change: opacity;
+}
+
+.footnote {
+  font-size: 9px;
+  color: rgba(255,100,100,0.5);
+  letter-spacing: 1.5px;
+  margin-top: 18px;
+  font-family: 'Share Tech Mono', monospace;
+  text-align: center;
+  padding: 0 16px;
+}

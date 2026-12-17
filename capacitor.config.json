@@ -1,0 +1,16 @@
+// File: capacitor.config.json
+{
+  "appId": "com.nikxz.lock",
+  "appName": "NIKXZ LOCK",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#000000"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

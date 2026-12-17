@@ -1,0 +1,17 @@
+// File: package.json
+{
+  "name": "nikxz-lock-system",
+  "version": "1.0.0",
+  "description": "LOCK BY NIKXZ · Ransomware Simulation",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "build:apk": "npx cap add android && npx cap sync && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^5.5.1",
+    "@capacitor/core": "^5.5.1",
+    "@capacitor/cli": "^5.5.1"
+  },
+  "devDependencies": {}
+}

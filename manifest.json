@@ -1,0 +1,25 @@
+// File: manifest.json
+{
+  "name": "NIKXZ LOCK SYSTEM",
+  "short_name": "NIKXZ",
+  "description": "LOCK BY NIKXZ · Ransomware Simulation",
+  "start_url": "index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#ff2222",
+  "icons": [
+    {
+      "src": "assets/nikxz.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/nikxz.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

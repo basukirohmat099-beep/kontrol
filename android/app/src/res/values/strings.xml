@@ -1,0 +1,7 @@
+<!-- File: android/app/src/main/res/values/strings.xml -->
+<resources>
+    <string name="app_name">NIKXZ LOCK</string>
+    <string name="title_activity_main">NIKXZ LOCK</string>
+    <string name="package_name">com.nikxz.lock</string>
+    <string name="custom_url_scheme">com.nikxz.lock</string>
+</resources>

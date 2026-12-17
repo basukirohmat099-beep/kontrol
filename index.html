@@ -1,0 +1,59 @@
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>NIKXZ LOCK SYSTEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="strobe-overlay"></div>
+
+<audio id="bg-audio" loop preload="auto" autoplay>
+  <source id="audio-source" src="https://files.catbox.moe/your-audio.mp3" type="audio/mpeg">
+</audio>
+
+<div id="bg-overlay"></div>
+<div id="scanline"></div>
+<div id="vignette"></div>
+
+<div id="lock-screen">
+  <div class="avatar">
+    <img id="avatar-img" src="https://files.catbox.moe/your-image.png" alt="avatar">
+  </div>
+
+  <div class="title" id="lock-title">YOUR DEVICE LOCKED</div>
+  <div class="subtitle">BY NIKXZ · RANSOMWARE SIMULATION</div>
+
+  <div class="ransom-text" id="ransom-text">
+    All your <strong>files, photos, and private data</strong> have been encrypted.<br>
+    To recover your data, send <strong>ransom</strong> to the number below.
+  </div>
+
+  <div class="ransom-amount">💰 RANSOM: 500K</div>
+  <div class="phone-number">085270962351</div>
+
+  <div class="timer-text">⏱ TIME LEFT: <span id="timer">00:00</span></div>
+
+  <div class="password-box">
+    <input type="password" id="password-input" class="password-input" placeholder="ENTER PASSWORD" autocomplete="off" spellcheck="false">
+  </div>
+
+  <button class="unlock-btn" id="unlock-btn">DECRYPT</button>
+
+  <div class="msg" id="msg"></div>
+  <div class="attempts" id="attempts">ATTEMPT: 0/3</div>
+
+  <div class="footnote">THIS IS A SIMULATION · LOCK BY NIKXZ · PAY TO UNLOCK</div>
+</div>
+
+<script src="config.js"></script>
+<script src="lock.js"></script>
+</body>
+</html>
